@@ -118,7 +118,7 @@ FILMS.forEach((f,i)=>{
 });
 function show(i,go){
   const f=FILMS[i];
-  if(i!==now){ now=i; v.poster='films/'+f.file+'.jpg'; v.src='films/'+f.file+'.mp4'; $('t').innerHTML='<b>'+(i+1)+'</b>'+f.name; $('say').textContent=f.say; document.querySelectorAll('.film').forEach((b,k)=>b.setAttribute('aria-pressed',k===i)); }
+  if(i!==now){ now=i; v.poster='films/'+f.file+'.jpg'; v.src='films/web/'+f.file+'.mp4'; $('t').innerHTML='<b>'+(i+1)+'</b>'+f.name; $('say').textContent=f.say; document.querySelectorAll('.film').forEach((b,k)=>b.setAttribute('aria-pressed',k===i)); }
   play.classList.remove('end'); play.setAttribute('aria-label','Play '+f.name+' with sound');
   if(go){ if(v.currentTime) v.currentTime=0; const p=v.play(); play.hidden=true; if(p) p.catch(()=>{ if(v.paused) play.hidden=false; }); } else play.hidden=false;
 }
@@ -142,6 +142,8 @@ function fit(){
   else { wrap.className='big below'; S('--sw',bs); S('--sh',bs*9/16); S('--cw',bc); S('--lw',Math.max(bs,5*bc+4*14)); }
 }
 addEventListener('resize',fit); fit();
+// Fetch the opening of each film early, so a tap starts it right away
+addEventListener('load',async()=>{ if(navigator.connection&&navigator.connection.saveData) return; for(const f of FILMS){ try{ await (await fetch('films/web/'+f.file+'.mp4',{headers:{Range:'bytes=0-499999'}})).arrayBuffer(); }catch(e){} } });
 const first=+location.hash.slice(1); show(first>=1&&first<=FILMS.length?first-1:0,false);
 </script>
 </body>
