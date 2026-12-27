@@ -29,9 +29,14 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 h1,h2,p{margin:0}
 
 /* Phone first: the player stays on top, the five films sit under it */
-header{padding:13px 18px 11px;display:flex;align-items:baseline;justify-content:space-between;gap:4px 16px}
-h1{font:400 32px/1.08 var(--serif);letter-spacing:.002em}
-header p{font-size:15px;line-height:1.4;color:var(--ink-2)}header p i{display:none;font-style:normal}
+header{padding:8px 18px;display:flex;align-items:center;justify-content:space-between;gap:4px 14px}
+h1{font:400 29px/1.08 var(--serif);letter-spacing:.002em;white-space:nowrap}
+header p{display:none;color:var(--ink-2);line-height:1.4}
+#mode{display:flex;gap:2px;padding:3px;border-radius:24px;background:rgba(255,240,220,.08);box-shadow:inset 0 0 0 1px var(--line)}
+#mode button{display:flex;align-items:center;gap:7px;height:42px;padding:0 13px;border-radius:21px;font-size:15px;font-weight:600;color:var(--ink-2);transition:background .15s,color .15s}
+#mode svg{display:none;height:15px;fill:none;stroke:currentColor;stroke-width:1.8}
+#mode button[aria-pressed=true]{background:var(--ink);color:#16130f}
+#mode button:focus-visible,#next:focus-visible,#close:focus-visible{outline:2px solid var(--bronze);outline-offset:2px}
 #stage{position:sticky;top:0;z-index:5;width:100%;aspect-ratio:16/9;background:#000;overflow:hidden;box-shadow:0 14px 30px -14px #000}
 #stage video{display:block;width:100%;height:100%;object-fit:contain;background:#000}
 #play{position:absolute;inset:0;width:100%;display:grid;place-items:center;background:rgba(0,0,0,.16)}
@@ -41,8 +46,9 @@ header p{font-size:15px;line-height:1.4;color:var(--ink-2)}header p i{display:no
 #play .again{display:none}
 #play.end .go{display:none}#play.end .again{display:block}
 #play[hidden]{display:none}
+#next,#close{display:none}
 #info{display:none}
-#list{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:12px 18px max(16px,env(safe-area-inset-bottom))}
+#list{display:grid;grid-template-columns:1fr 1fr;gap:10px 12px;padding:10px 18px max(12px,env(safe-area-inset-bottom))}
 .film{display:grid;row-gap:6px;border-radius:10px;width:100%;align-content:start}
 .cover{position:relative;display:block;width:100%;aspect-ratio:16/9;border-radius:8px;overflow:hidden;background:#000;box-shadow:0 0 0 1px var(--line);transition:box-shadow .15s,transform .15s}
 .cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
@@ -54,22 +60,37 @@ header p{font-size:15px;line-height:1.4;color:var(--ink-2)}header p i{display:no
 .film[aria-pressed=true] .name b{color:var(--bronze)}
 .sec{font-size:14px;color:var(--ink-3);white-space:nowrap}
 
+/* Phone, vertical films: five covers on one screen; a tap opens the film over the whole screen */
+.v:not(.big) #list{display:flex;flex-wrap:wrap;justify-content:center;gap:14px 12px;padding-top:6px}
+.v:not(.big) .film{width:var(--tw)}.v:not(.big) .film:nth-child(-n+2){width:var(--bw)}
+.v .cover{aspect-ratio:9/16;border-radius:10px}.v:not(.big) .sec{display:none}
+.v:not(.big) .film[aria-pressed=true] .cover{box-shadow:0 0 0 1px var(--line)}.v:not(.big) .film[aria-pressed=true] .name b{color:var(--ink-3)}
+.v:not(.big) .cover::after{content:"";position:absolute;left:8px;bottom:8px;width:34px;height:34px;border-radius:50%;background:rgba(12,11,10,.62) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23f3f1ee' d='M9 6.4v11.2a.7.7 0 0 0 1.1.6l8.6-5.6a.7.7 0 0 0 0-1.2l-8.6-5.6a.7.7 0 0 0-1.1.6z'/%3E%3C/svg%3E") center/20px no-repeat;box-shadow:0 0 0 1px rgba(255,240,220,.34)}
+.v:not(.big) #stage{display:none}
+.v.open:not(.big) #stage{display:block;position:fixed;inset:0;height:auto;aspect-ratio:auto;z-index:50;box-shadow:none;overscroll-behavior:contain;touch-action:pan-x}
+.v.open:not(.big) #close{display:grid;place-items:center;position:absolute;top:max(10px,env(safe-area-inset-top));right:10px;width:46px;height:46px;border-radius:50%;background:rgba(12,11,10,.62);box-shadow:0 0 0 1px rgba(255,240,220,.3)}
+#close svg{width:22px;height:22px;fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round}
+.v.open:not(.big) #play.end:not([hidden])~#next{display:block;position:absolute;left:50%;top:calc(50% + 62px);transform:translateX(-50%);height:48px;padding:0 22px;border-radius:24px;background:var(--ink);color:#16130f;font-size:16px;font-weight:600;white-space:nowrap}
+body.lock{overflow:hidden}
+
 /* Phone on its side: the film takes the height, the others in a column beside it */
 @media (orientation:landscape) and (max-height:559px){
-  #wrap:not(.big){display:grid;grid-template-columns:min(calc((100svh - 24px)*16/9),calc(100vw - 176px)) 1fr;gap:14px;height:100svh;padding:12px max(12px,env(safe-area-inset-right)) 12px max(12px,env(safe-area-inset-left));align-items:center}
-  #wrap:not(.big) header{display:none}
-  #wrap:not(.big) #stage{position:relative;border-radius:10px}
-  #wrap:not(.big) #list{grid-template-columns:1fr;height:100%;overflow-y:auto;padding:3px;gap:10px;align-content:start}
-  #wrap:not(.big) .film{row-gap:4px}
-  #wrap:not(.big) .name{font-size:15px}
-  #wrap:not(.big) .sec{display:none}
+  .v:not(.big) header{padding:6px 18px 2px}.v:not(.big) #list{flex-wrap:nowrap;padding-top:4px}
+  .v:not(.big) .film,.v:not(.big) .film:nth-child(-n+2){width:calc((100svh - 104px)*9/16)}
+  #wrap:not(.big):not(.v){display:grid;grid-template-columns:min(calc((100svh - 24px)*16/9),calc(100vw - 176px)) 1fr;gap:14px;height:100svh;padding:12px max(12px,env(safe-area-inset-right)) 12px max(12px,env(safe-area-inset-left));align-items:center}
+  #wrap:not(.big):not(.v) header{display:none}
+  #wrap:not(.big):not(.v) #stage{position:relative;border-radius:10px}
+  #wrap:not(.big):not(.v) #list{grid-template-columns:1fr;height:100%;overflow-y:auto;padding:3px;gap:10px;align-content:start}
+  #wrap:not(.big):not(.v) .film{row-gap:4px}
+  #wrap:not(.big):not(.v) .name{font-size:15px}
+  #wrap:not(.big):not(.v) .sec{display:none}
 }
 
 /* Tablet and desktop: sizes come from fit() below */
 .big{--gap:18px;padding:28px;display:grid;gap:var(--gap);align-content:center;justify-content:center}
-.big header{padding:0;justify-content:flex-start;gap:4px 20px;flex-wrap:wrap}
+.big header{padding:0;justify-content:flex-start;gap:4px 20px}.big #mode{margin-left:auto}.big #mode button{height:42px;padding:0 17px;font-size:16px}.big #mode svg{display:block}
 .big h1{font-size:40px;line-height:42px}
-.big header p{font-size:16px}.big header p i{display:inline}
+.big header p{display:block;font-size:16px}
 .big #stage{position:relative;top:auto;z-index:auto;width:var(--sw);height:var(--sh);aspect-ratio:auto;border-radius:14px;box-shadow:0 0 0 1px var(--line),0 30px 80px -30px #000}
 .big #play span{width:104px;height:104px}.big #play svg{width:46px;height:46px}
 .big #info{width:var(--sw);display:grid;grid-template-columns:auto 1fr;column-gap:28px;align-items:center;min-height:78px}
@@ -89,15 +110,24 @@ header p{font-size:15px;line-height:1.4;color:var(--ink-2)}header p i{display:no
 .right.wide .film{grid-template-columns:var(--cw) 1fr;column-gap:18px;align-items:center}.right.wide .sec{display:block}
 .below{justify-items:center}
 .below header{width:var(--sw)}.below #list{width:var(--lw);grid-template-columns:repeat(5,var(--cw));justify-content:space-between}
+/* Tablet and desktop, vertical films: a full-height film on the left, everything else beside it */
+.side{grid-template-columns:var(--sw) var(--lw);grid-template-areas:"stage head" "stage info" "stage list";grid-template-rows:minmax(0,1fr) auto auto;height:calc(var(--sh) + 56px);column-gap:var(--gx)}
+.side header{grid-area:head;align-self:start}.side #stage{grid-area:stage}.side #info{grid-area:info;width:auto;grid-template-columns:1fr;row-gap:8px}.side #list{grid-area:list}
+.side #info h2{font-size:calc(var(--sh)*.13);line-height:1;letter-spacing:-.01em}.side #info p{font-size:22px}.side #info{row-gap:14px;padding-bottom:10px}
+.side #list,.column #list{grid-template-columns:repeat(5,var(--cw));gap:14px;justify-content:start}
+.side .sec,.column .sec{display:block}
+.column{justify-items:center}.column header,.column #info,.column #list{width:var(--lw)}
 .tall #list{grid-template-columns:repeat(var(--n),var(--cw));gap:22px 20px;justify-content:start}.tall .sec{display:block}
 </style>
 </head>
 <body>
 <main id="wrap">
-  <header><h1>Nickson Fong</h1><p><i>Sculpture in bronze. </i>Five short films</p></header>
+  <header><h1>Nickson Fong</h1><p>Sculpture in bronze. Five short films</p><div id="mode" role="group" aria-label="Format"><button type="button" data-m="v"><svg viewBox="0 0 12 16" aria-hidden="true"><rect x="1.5" y="1" width="9" height="14" rx="2"/></svg>Vertical</button><button type="button" data-m="w"><svg viewBox="0 0 18 16" aria-hidden="true"><rect x="1" y="3" width="16" height="10" rx="2"/></svg>Wide</button></div></header>
   <section id="stage" data-priority="1" aria-label="Player">
     <video id="v" controls playsinline preload="metadata"></video>
     <button id="play" type="button"><span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.6 4.2v15.6a.8.8 0 0 0 1.2.7l12.4-7.8a.8.8 0 0 0 0-1.4L8.8 3.5a.8.8 0 0 0-1.2.7z"/></svg><svg class="again" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5V1.8L6.9 6.4 12 11V7.6a5.7 5.7 0 1 1-5.7 5.7H3.7A8.3 8.3 0 1 0 12 5z"/></svg></span></button>
+    <button id="next" type="button"></button>
+    <button id="close" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   </section>
   <section id="info"><h2 id="t"></h2><p id="say"></p></section>
   <nav id="list" aria-label="Five films"></nav>
@@ -105,47 +135,73 @@ header p{font-size:15px;line-height:1.4;color:var(--ink-2)}header p i{display:no
 <script>
 const FILMS=[
   {file:'1-light', name:'Light', sec:17, say:'A dark studio. One light at a time, until the whole figure appears.'},
-  {file:'2-rain', name:'Rain', sec:19, say:'The rain stops in mid-air. Then it falls all at once.'},
+  {file:'2-rain', wide:'2-rain-flow', name:'Rain', sec:19, say:'The rain stops in mid-air while the bronze flows upward and sheds drops of gold. Then the rain falls, and it sets.'},
   {file:'3-ink', name:'Ink', sec:16, say:'One drop of ink on white. A figure rises, dries to gold, and settles into patina.'},
   {file:'4-fire', name:'Fire', sec:18, say:'Molten bronze climbs from the feet to the face, then cools to black.'},
   {file:'5-desert', name:'Desert', sec:17, say:'The same figure, twenty stories tall, with the sun behind it.'}
 ];
-const $=id=>document.getElementById(id), wrap=$('wrap'), v=$('v'), play=$('play'); let now=-1;
+const $=id=>document.getElementById(id), wrap=$('wrap'), v=$('v'), play=$('play'), stage=$('stage'), T='films/vertical/'; let now=-1, mode='', src='';
+const phone=()=>!wrap.classList.contains('big'), over=()=>mode==='v'&&phone();   // over: vertical films open on top of the page
+const cover=f=>mode==='v'?T+f.file+'.jpg':'films/'+(f.wide||f.file)+'.jpg', film=f=>mode==='v'?T+f.file+'.mp4':'films/web/'+(f.wide||f.file)+'.mp4';
 FILMS.forEach((f,i)=>{
   const b=document.createElement('button'); b.type='button'; b.className='film'; b.setAttribute('aria-pressed','false'); b.setAttribute('aria-label','Play film '+(i+1)+', '+f.name);
-  b.innerHTML='<span class="cover"><img alt="" src="films/'+f.file+'.jpg"></span><span class="txt"><span class="name"><b>'+(i+1)+'</b>'+f.name+'</span><span class="sec">'+f.sec+' s</span></span>';
+  b.innerHTML='<span class="cover"><img alt=""></span><span class="txt"><span class="name"><b>'+(i+1)+'</b>'+f.name+'</span><span class="sec">'+f.sec+' s</span></span>';
+  const g=b.querySelector('img'); let tries=0; g.onload=()=>{ tries=0; }; g.onerror=()=>{ if(++tries<6) setTimeout(()=>{ g.src=cover(f)+'?'+tries; },500*tries); };   // a dropped connection: ask again
   b.onclick=()=>show(i,true); $('list').append(b);
 });
 function show(i,go){
-  const f=FILMS[i];
-  if(i!==now){ now=i; v.poster='films/'+f.file+'.jpg'; v.src='films/web/'+f.file+'.mp4'; $('t').innerHTML='<b>'+(i+1)+'</b>'+f.name; $('say').textContent=f.say; document.querySelectorAll('.film').forEach((b,k)=>b.setAttribute('aria-pressed',k===i)); }
+  const f=FILMS[i], u=film(f); now=i;
+  if(u!==src){ src=u; v.poster=cover(f); v.src=u; $('t').innerHTML='<b>'+(i+1)+'</b>'+f.name; $('say').textContent=f.say; $('next').textContent='Next: '+FILMS[(i+1)%5].name; document.querySelectorAll('.film').forEach((b,k)=>b.setAttribute('aria-pressed',k===i)); }
   play.classList.remove('end'); play.setAttribute('aria-label','Play '+f.name+' with sound');
-  if(go){ warm.abort(); if(v.currentTime) v.currentTime=0; const p=v.play(); play.hidden=true; if(p) p.catch(()=>{ if(v.paused) play.hidden=false; }); } else play.hidden=false;
+  if(go){ if(over()) open(); warm.abort(); if(v.currentTime) v.currentTime=0; const p=v.play(); play.hidden=true; if(p) p.catch(()=>{ if(v.paused) play.hidden=false; }); } else play.hidden=false;
 }
+function behind(on){ document.body.classList.toggle('lock',on); document.querySelector('header').inert=$('list').inert=on; on?stage.setAttribute('role','dialog'):stage.removeAttribute('role'); on?stage.setAttribute('aria-modal','true'):stage.removeAttribute('aria-modal'); }   // the page behind an open film cannot be tapped
+function open(){ if(wrap.classList.contains('open')) return; wrap.classList.add('open'); behind(true); history.pushState({film:1},''); }
+function shut(){ if(!wrap.classList.contains('open')) return; v.pause(); wrap.classList.remove('open'); behind(false); }
+addEventListener('popstate',shut); $('close').onclick=()=>history.back(); $('next').onclick=()=>show((now+1)%5,true);
+function setMode(m,i){
+  if(m===mode) return; v.pause(); mode=m; wrap.classList.toggle('v',m==='v');
+  document.querySelectorAll('#mode button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m));
+  document.querySelectorAll('.film img').forEach((q,k)=>q.src=cover(FILMS[k])); fit(); show(i,false); heat();
+}
+document.querySelectorAll('#mode button').forEach(b=>b.onclick=()=>setMode(b.dataset.m,Math.max(0,now)));
 play.onclick=()=>show(now,true);
 v.onplay=()=>{ play.hidden=true; };
+v.onerror=()=>{ if(!v.error) return; src=''; play.classList.remove('end'); play.hidden=false; };   // the film did not arrive: the button comes back and a tap loads it again
 v.onended=()=>{ play.classList.add('end'); play.setAttribute('aria-label','Play again'); play.hidden=false; };
-addEventListener('keydown',e=>{ const k=+e.key; if(k>=1&&k<=FILMS.length&&!e.ctrlKey&&!e.altKey&&!e.metaKey){ e.preventDefault(); document.activeElement.blur(); show(k-1,true); } else if(e.code==='Space'&&e.target===document.body){ e.preventDefault(); v.paused?v.play():v.pause(); } });
+// Swipe up or down in the open film: next or previous one
+let y0=null, x0=0; stage.addEventListener('touchstart',e=>{ const q=e.touches[0]; y0=over()&&e.touches.length===1&&q.clientY<innerHeight-90?q.clientY:null; x0=q.clientX; },{passive:true});
+stage.addEventListener('touchend',e=>{ if(y0===null) return; const q=e.changedTouches[0], d=q.clientY-y0; y0=null; if(Math.abs(d)>70&&Math.abs(d)>2*Math.abs(q.clientX-x0)) show((now+(d<0?1:4))%5,true); });
+addEventListener('keydown',e=>{ const k=+e.key; if(e.key==='Escape'&&wrap.classList.contains('open')) history.back(); else if(k>=1&&k<=FILMS.length&&!e.ctrlKey&&!e.altKey&&!e.metaKey){ e.preventDefault(); document.activeElement.blur(); show(k-1,true); } else if(e.code==='Space'&&e.target===document.body){ e.preventDefault(); v.paused?v.play():v.pause(); } });
 // Tablet and desktop: the biggest player that still leaves the whole page on one screen
 function fit(){
   const z=innerWidth>=2600&&innerWidth>innerHeight?1.4:innerWidth>=2000&&innerWidth>innerHeight?1.18:1, W=innerWidth/z, H=innerHeight/z;
   const P=28, G=18, S=(k,x)=>wrap.style.setProperty(k,Math.floor(x)+'px');
-  if(W<760||H<560){ document.body.style.zoom=1; wrap.className=''; wrap.style.minHeight=''; return; }
+  const cls=c=>{ const o=wrap.classList.contains('open')&&!c; wrap.className=c+(mode==='v'?' v':'')+(o?' open':''); if(!o&&document.body.classList.contains('lock')) behind(false); };
+  if(W<760||H<560){ document.body.style.zoom=1; cls(''); wrap.style.minHeight=''; const b=(W-48)/2, t=(W-60)/3, k=Math.max(.8,Math.min(1,(H-62-92)/((b+t)*16/9))); S('--bw',b*k); S('--tw',t*k); return; }
   document.body.style.zoom=z; wrap.style.minHeight=H+'px';
-  const head=42, info=80;
-  if(W/H<.85){ const sw=W-2*P, tall=n=>{ const r=Math.ceil(5/n); return 2*P+head+3*G+info+sw*9/16+r*((sw-20*(n-1))/n*9/16+56)+(r-1)*22; }, n=tall(2)<=H?2:3; wrap.className='big below tall'; wrap.style.setProperty('--n',n); S('--sw',sw); S('--sh',sw*9/16); S('--cw',(sw-20*(n-1))/n); S('--lw',sw); return; }
+  const head=48, info=80;
+  if(mode==='v'){
+    if(W/H<1.15){ const cw=(W-2*P-4*14)/5, sh=Math.min(H-2*P-head-info-cw*16/9-60-3*G,(W-2*P)*16/9); cls('big column'); S('--sh',sh); S('--sw',sh*9/16); S('--cw',cw); S('--lw',W-2*P); return; }
+    const sh=H-2*P, sw=sh*9/16, gx=Math.min(56,W*.03), lw=W-2*P-sw-gx, cw=Math.min((lw-4*14)/5,(sh-head-150-60-2*G)*9/16); cls('big side'); S('--sh',sh); S('--sw',sw); S('--gx',gx); S('--lw',lw); S('--cw',cw); return;
+  }
+  if(W/H<.85){ const sw=W-2*P, tall=n=>{ const r=Math.ceil(5/n); return 2*P+head+3*G+info+sw*9/16+r*((sw-20*(n-1))/n*9/16+56)+(r-1)*22; }, n=tall(2)<=H?2:3; cls('big below tall'); wrap.style.setProperty('--n',n); S('--sw',sw); S('--sh',sw*9/16); S('--cw',(sw-20*(n-1))/n); S('--lw',sw); return; }
   const free=H-2*P-head-G, rh=(free-4*12)/5, room=free-info-G;
   let cw=Math.min((rh-33)*16/9,W*.24), sw=Math.min(W-2*P-cw-G-4,room*16/9), wide=false, lw=cw;
   if(W-2*P-sw-G>=rh*16/9+150){ wide=true; cw=rh*16/9; lw=Math.min(W-2*P-sw-G,cw+190); }
   const bc=Math.min((W-2*P-4*14)/5,300), bs=Math.min(W-2*P,(H-2*P-head-info-bc*9/16-33-3*G)*16/9);
-  if(sw>=bs){ wrap.className='big right'+(wide?' wide':''); S('--sw',sw); S('--sh',sw*9/16); S('--cw',cw); S('--lw',lw); }
-  else { wrap.className='big below'; S('--sw',bs); S('--sh',bs*9/16); S('--cw',bc); S('--lw',Math.max(bs,5*bc+4*14)); }
+  if(sw>=bs){ cls('big right'+(wide?' wide':'')); S('--sw',sw); S('--sh',sw*9/16); S('--cw',cw); S('--lw',lw); }
+  else { cls('big below'); S('--sw',bs); S('--sh',bs*9/16); S('--cw',bc); S('--lw',Math.max(bs,5*bc+4*14)); }
 }
-addEventListener('resize',fit); fit();
+addEventListener('resize',fit);
 // Fetch the opening of each film early, so a tap starts it right away; a tap stops the rest of it
-const warm=new AbortController();
-addEventListener('load',async()=>{ if(navigator.connection&&navigator.connection.saveData) return; for(const f of FILMS){ if(warm.signal.aborted) return; try{ await (await fetch('films/web/'+f.file+'.mp4',{headers:{Range:'bytes=0-499999'},signal:warm.signal})).arrayBuffer(); }catch(e){} } });
-const first=+location.hash.slice(1); show(first>=1&&first<=FILMS.length?first-1:0,false);
+let warm=new AbortController(), loaded=false;
+async function heat(){ if(!loaded||(navigator.connection&&navigator.connection.saveData)) return; warm.abort(); const w=warm=new AbortController(); for(const f of FILMS){ if(w.signal.aborted) return; try{ await (await fetch(film(f),{headers:{Range:'bytes=0-499999'},signal:w.signal})).arrayBuffer(); }catch(e){} } }
+addEventListener('load',()=>{ loaded=true; heat(); });
+// #3 opens wide film 3, #v3 opens vertical film 3, #vertical and #wide pick the format
+const h=location.hash.slice(1), m=/^(v?)([1-5])$/.exec(h); fit();
+setMode(m?(m[1]?'v':'w'):h==='vertical'?'v':h==='wide'?'w':innerWidth<760&&innerHeight>innerWidth?'v':'w',m?m[2]-1:0);
+if(m&&m[1]&&over()) open();
 </script>
 </body>
 </html>
