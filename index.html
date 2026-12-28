@@ -287,12 +287,13 @@ addEventListener('load',()=>document.querySelectorAll('.film').forEach(b=>near.o
 /* Which group is on the screen; a tap on its name goes there without filling the back button */
 const links=[...document.querySelectorAll('nav a')], secs=links.map(a=>document.querySelector(a.getAttribute('href')));
 let held=-1;
-function mark(){ const max=root.scrollHeight-innerHeight, top=links[0].parentNode.getBoundingClientRect().bottom+8, line=top+(innerHeight-top)*(max>0?Math.min(1,scrollY/max):0); let k=0; secs.forEach((s,i)=>{ if(s.getBoundingClientRect().top<line) k=i; }); if(held>=0) k=held; links.forEach((a,i)=>a.setAttribute('aria-current',String(i===k))); }
+/* The group on the screen is the last one whose top has come up under the menu, a fifth of the screen early. Groups too near the end of the page to get there share the way that is left. */
+function mark(){ const max=root.scrollHeight-innerHeight, bar=links[0].parentNode.getBoundingClientRect().bottom, at=secs.map(s=>s.getBoundingClientRect().top+scrollY-bar-(innerHeight-bar)*.2), n=at.filter(y=>y<=max).length||1, from=Math.max(0,at[n-1]); let k=0; at.forEach((y,i)=>{ if(i<n?scrollY+2>=y:max>2&&scrollY+2>=from+(max-from)*(i-n+1)/(at.length-n)) k=i; }); if(held>=0) k=held; links.forEach((a,i)=>a.setAttribute('aria-current',String(i===k))); }
 ['wheel','touchmove','keydown','pointerdown'].forEach(n=>addEventListener(n,()=>{ held=-1; },{passive:true}));
 let raf=0; addEventListener('scroll',()=>{ if(!raf) raf=requestAnimationFrame(()=>{ raf=0; mark(); }); },{passive:true}); addEventListener('resize',mark);
 links.forEach((a,i)=>a.addEventListener('click',e=>{ e.preventDefault(); held=i; mark(); if(i===0) scrollTo({top:0}); else secs[i].scrollIntoView(); }));
 
-speak(); mark(); if(location.hash==='#new') $('effects').scrollIntoView();
+speak(); held=location.hash==='#new'?1:links.findIndex(a=>a.getAttribute('href')===location.hash); mark(); if(location.hash==='#new') $('effects').scrollIntoView();
 /* Old links still work: #n2 effects film 2, #3 wide film 3, #v3 vertical film 3, #vertical and #wide the groups */
 const m=/^#([nvw]?)([1-5])$/.exec(location.hash); if(m){ const k=m[1]||'w', i=Math.min(m[2],FILMS[k].length)-1; history.replaceState(null,'',location.pathname+location.search); open(k,i,false); }
 </script>
