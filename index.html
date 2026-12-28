@@ -236,8 +236,10 @@ Object.keys(FILMS).forEach(k=>{ const wall=document.querySelector('[data-g='+k+'
 }); });
 
 /* The moving previews of the website: only while they are on the screen, upright on a phone */
-const seen=new IntersectionObserver(es=>es.forEach(e=>{ const m=e.target; m.near=e.isIntersecting; roll(m); }),{rootMargin:'20% 0px'});
-function roll(m){ if(!m.near||calm||document.hidden||!cinema.hidden){ m.pause(); return; } if(m.getAttribute('src')!==m.dataset.src) m.src=m.dataset.src; m.play().catch(()=>{}); }
+const seen=new IntersectionObserver(es=>es.forEach(e=>{ const m=e.target; m.near=e.intersectionRatio>=.45; roll(m); }),{threshold:[0,.45]});
+const whole=m=>m.duration&&m.buffered.length&&m.buffered.end(m.buffered.length-1)>m.duration-.3;   // has it arrived completely?
+/* off the screen, or behind a film: a half-loaded preview is dropped, so that the film gets the whole connection */
+function roll(m){ if(!m.near||calm||document.hidden||!cinema.hidden){ m.pause(); if((!m.near||!cinema.hidden)&&m.getAttribute('src')&&!whole(m)){ m.removeAttribute('src'); m.load(); } return; } if(m.getAttribute('src')!==m.dataset.src) m.src=m.dataset.src; m.play().catch(()=>{}); }
 const looks=[...document.querySelectorAll('.look video')];
 function previews(){ looks.forEach((m,i)=>{ const u=SITE+LOOKS[i].film+(small.matches?'-tall':''); m.poster=u+'.webp'; m.dataset.src=u+'.mp4'; roll(m); }); }
 small.addEventListener('change',previews); document.addEventListener('visibilitychange',()=>looks.forEach(roll)); previews(); addEventListener('load',()=>looks.forEach(m=>seen.observe(m)));
