@@ -1,0 +1,150 @@
+/* C, Daylight. Sand, umber, terracotta, green-grey patina. Very wide letters, an exhibition catalogue with uneven plates. */
+@font-face{font-family:"Archivo";src:url(../assets/font/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:block}
+@font-face{font-family:"Familjen Grotesk";src:url(../assets/font/familjen.woff2) format("woff2");font-weight:400 700;font-display:block}
+:root{
+  --bg:#ddd1bf;--text:#2a1811;--dim:#5a463a;--line:#b3a18b;--accent:#a63f1c;--accent-text:#8a3111;--warn:#96230c;--lift:#e8dfd1;--field:#ebe3d7;--film-bg:#c9bba6;
+  --body:"Familjen Grotesk","Noto Sans TC","Microsoft JhengHei",sans-serif;--wide:"Archivo","Noto Sans TC","Microsoft JhengHei",sans-serif;
+  --side:clamp(18px,3vw,96px);--text-size:clamp(18px,1.12vw,29px);--lead:clamp(20px,1.42vw,36px);--small:clamp(16px,.98vw,24px);
+  --h2:620 clamp(38px,4.7vw,128px)/1 var(--wide);--h3:600 clamp(25px,1.9vw,46px)/1.15 var(--wide);--h2-track:-.045em
+}
+body{font-size:var(--text-size);line-height:1.45}
+.zh{--h2-track:0;--h2:700 clamp(34px,3.9vw,106px)/1.16 var(--wide)}
+h2,.brand{font-stretch:125%}
+h2{font:var(--h2);font-stretch:125%;letter-spacing:var(--h2-track);text-wrap:balance}
+.lead{font-size:var(--lead);line-height:1.42;text-wrap:pretty}
+.btn{display:inline-block;padding:.62em 1.25em .66em;border-radius:99px;background:var(--text);color:#f3eadd;font-size:var(--small);font-weight:600;line-height:1.2;text-decoration:none;white-space:nowrap;transition:background .18s}
+.btn:hover{background:var(--accent)}
+.btn.big{font-size:var(--lead)}
+.rise-copy .btn{font-size:var(--text-size)}
+.more{display:inline-block;margin-top:.7em;padding:.4em 0;line-height:1.3;font-weight:600;font-size:var(--text-size);color:var(--accent-text);text-decoration-thickness:2px;text-underline-offset:.35em}
+.more:hover{color:var(--text)}
+
+.bar{position:fixed;z-index:20;inset:0 0 auto;display:flex;align-items:center;gap:clamp(18px,2.6vw,56px);padding:clamp(10px,1vw,20px) var(--side);font-size:var(--small)}
+.bar.solid{background:var(--bg)}
+.brand{font:660 clamp(18px,1.25vw,30px)/1 var(--wide);font-stretch:125%;letter-spacing:-.03em;text-decoration:none;white-space:nowrap;padding:6px 0}
+.bar nav{display:flex;gap:clamp(16px,1.9vw,42px);margin-left:auto}
+.bar nav a{text-decoration:none;padding:6px 0;border-bottom:2px solid transparent}
+.bar nav a:hover{border-color:var(--accent)}
+.bar-end{display:flex;align-items:center;gap:clamp(14px,1.6vw,34px)}
+.langs{display:flex;gap:14px}
+.langs button{padding:6px 0;min-width:28px;color:var(--dim)}
+.langs button[aria-pressed=true]{color:var(--text);border-bottom:2px solid var(--accent)}
+
+/* he rises */
+.rise{height:230vh}
+.rise canvas[data-seq]{mix-blend-mode:multiply;object-position:50% 60%}
+.rise .stage{isolation:isolate}
+.rise .stage::after{content:"";position:absolute;inset:auto 0 0;height:12%;background:linear-gradient(transparent,var(--bg))}
+.title{mix-blend-mode:multiply}
+.title canvas{--letters:#b04a22}
+.rise-copy{position:absolute;z-index:1;left:77%;right:var(--side);top:55%;display:flex;flex-direction:column;align-items:flex-start;gap:clamp(12px,1.2vw,26px);font-size:var(--lead);line-height:1.3}
+
+/* catalogue */
+.works{padding:clamp(20px,3vw,80px) var(--side) 0}
+.w{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(14px,1.6vw,40px);margin-bottom:clamp(76px,8vw,200px)}
+.w img{width:100%;height:auto}
+.w-text p{margin-top:.8em;font-size:var(--lead);line-height:1.4;max-width:25em;text-wrap:pretty}
+.w-caped .f1{grid-column:6/13;grid-row:1/3;margin-right:calc(var(--side)*-1)}
+.w-caped .w-text{grid-column:1/6;grid-row:1;align-self:start;padding-top:clamp(20px,5vh,90px)}
+.w-caped .f2{grid-column:2/6;grid-row:2;align-self:end;margin-bottom:-7vw}
+.w-cloak .f1{grid-column:1/10;grid-row:1;margin-left:calc(var(--side)*-1)}
+.w-cloak .f2{grid-column:10/13;grid-row:1;align-self:end;margin-bottom:-13vw}
+.w-cloak .w-text{grid-column:3/9;grid-row:2;margin-top:clamp(24px,2.6vw,64px)}
+.w-flight .f1{grid-column:4/13;grid-row:1;margin-right:calc(var(--side)*-1)}
+.w-flight .f2{grid-column:1/6;grid-row:2;margin-top:-11vw;z-index:1}
+.w-flight .w-text{grid-column:7/13;grid-row:2;margin-top:clamp(24px,2.6vw,64px)}
+
+/* the wingbeat */
+.beat{height:340vh}
+.beat .stage{display:flex;flex-direction:column;align-items:center;background:var(--bg)}
+.beat h2{position:absolute;z-index:1;left:var(--side);top:clamp(84px,10vh,170px);font-size:clamp(38px,min(5.6vw,9.2vh),156px);color:#b04a22}
+.zh .beat h2{font-size:clamp(34px,min(4.6vw,7.6vh),126px)}
+.flip{position:absolute;left:50%;top:50%;width:min(72vw,114vh);aspect-ratio:1480/830;transform:translate(-36%,-42%)}
+.flip img{position:absolute;inset:0;width:100%;height:100%}
+.flip-row{position:absolute;right:var(--side);bottom:clamp(22px,5vh,80px);width:min(52%,1500px);display:grid;grid-template-columns:repeat(7,1fr);gap:8px}
+.flip-row img{opacity:.3;border-bottom:3px solid transparent;padding-bottom:8px;transition:opacity .15s}
+.flip-row img.on{opacity:1;border-color:#b04a22}
+.beat-text{position:absolute;left:var(--side);bottom:clamp(22px,5vh,80px);width:min(21em,23%)}
+.beat-text p{font-size:var(--lead);line-height:1.38;text-wrap:pretty}
+
+/* four stages, as plates */
+.making{padding:clamp(70px,9vw,220px) var(--side) 0}
+.making ol{list-style:none;margin:clamp(24px,3vw,70px) 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1.3vw,32px)}
+.making li:nth-child(2){margin-top:4vw}.making li:nth-child(3){margin-top:8vw}.making li:nth-child(4){margin-top:12vw}
+.making img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:46% 50%}
+.making strong{display:block;margin-top:.8em;font:var(--h3);font-stretch:125%;letter-spacing:-.03em}
+.making span{display:block;margin-top:.25em;color:var(--dim);max-width:20em;text-wrap:pretty}
+
+/* the artist */
+/* one wide photograph, the name under it on the left, what he did on the right */
+.artist{padding:clamp(80px,9vw,220px) 0 0}
+.artist img{width:100%;height:min(94vh,62vw);object-fit:cover;object-position:50% 46%}
+.artist>div{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);grid-template-rows:auto auto 1fr;column-gap:clamp(26px,5vw,130px);padding:clamp(24px,2.8vw,70px) var(--side) 0}
+.artist h2{grid-column:1}
+.artist .lead{grid-column:2;grid-row:1/3}
+.award{grid-column:2;margin-top:1.2em;padding-top:1.1em;border-top:2px solid var(--accent);font-size:var(--lead);line-height:1.36;font-weight:600;max-width:27em;text-wrap:balance}
+blockquote{grid-column:1;grid-row:2/4;margin-top:clamp(18px,2vw,50px)}
+blockquote p{font:var(--h3);font-stretch:125%;letter-spacing:-.03em;text-wrap:balance}
+blockquote footer{margin-top:.8em;color:var(--dim)}
+
+/* films */
+.films{padding:clamp(80px,9vw,220px) var(--side) clamp(50px,6vw,150px)}
+.reel{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(24px,2.6vw,64px) clamp(14px,1.6vw,40px);margin-top:clamp(22px,2.4vw,56px);align-items:start}
+.r1{grid-column:1/-1}.r2{grid-column:1/7}.r3{grid-column:7/-1}
+.film-cap{display:flex;justify-content:space-between;gap:18px;align-items:center;padding:.6em 0 12px}
+.film-name{font-size:var(--lead);font-weight:600}
+.film-play{font-size:var(--small);line-height:1.2;font-weight:600;color:var(--text);border:2px solid var(--text);padding:.5em .95em .54em;white-space:nowrap;transition:background .15s,color .15s}
+.film:hover .film-play{background:var(--text);color:var(--bg)}
+
+/* end */
+.end{height:max(100vh,41.9vw);min-height:640px}
+.end>video{position:absolute;inset:0;object-position:40% 50%}
+.end::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(226,196,158,.9),rgba(226,196,158,.55) 40%,transparent 62%)}
+.end-text{position:absolute;z-index:1;left:var(--side);top:50%;transform:translateY(-50%);width:min(46%,40em)}
+.end-text h2{font-size:clamp(44px,6.2vw,176px);line-height:.96}
+.zh .end-text h2{font-size:clamp(38px,5vw,140px);line-height:1.14}
+.end-text .lead{margin:1.1em 0 1.4em}
+.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding:20px var(--side) 28px;font-size:var(--small);color:var(--dim)}
+.cinema{--accent:#e08a5c}
+.ask-draft{border-color:var(--text)}
+.ask h2{font-stretch:125%}
+
+@media (min-width:1000px) and (max-aspect-ratio:4/5){:root{--text-size:1.9vw;--lead:2.4vw;--small:1.7vw;--h2:620 7.2vw/1 var(--wide);--h3:600 3vw/1.15 var(--wide)}.zh{--h2:700 6vw/1.16 var(--wide)}.brand{font-size:1.9vw}
+  .beat h2,.zh .beat h2{font-size:8.6vw;top:10vh}.beat .flip{top:48%}.beat .flip-row{top:70%}.beat .beat-text{bottom:auto;top:79%}}
+@media (max-width:1100px){.bar nav{display:none}.bar-end{margin-left:auto}}
+@media (min-width:761px) and (min-aspect-ratio:4/5) and (max-aspect-ratio:3/2){   /* nearly square windows: the figure grows no wider than at 3:2, so the tip of the cape stays clear of the small text */
+  .rise canvas[data-seq]{top:auto;bottom:0;height:66.7vw;-webkit-mask:linear-gradient(transparent,#000 14%);mask:linear-gradient(transparent,#000 14%)}
+  .rise-copy{left:auto;width:max-content}.rise-copy p{max-width:12.6em}
+}
+@media (min-width:761px) and (max-width:1180px) and (min-aspect-ratio:4/5) and (max-aspect-ratio:3/2){   /* tablets on their side: no room next to the cape, so the text goes under the figure, as in tall windows */
+  .rise canvas[data-seq]{bottom:76px;-webkit-mask:linear-gradient(transparent,#000 14%,#000 90%,transparent);mask:linear-gradient(transparent,#000 14%,#000 90%,transparent)}
+  .rise-copy{left:var(--side);width:auto;top:auto;bottom:24px;flex-direction:row;align-items:center;justify-content:space-between}.rise-copy p{max-width:none}
+}
+@media (max-width:760px),(max-aspect-ratio:4/5){
+  .rise canvas[data-seq]{top:14%;height:74%;object-position:50% 70%;-webkit-mask:linear-gradient(transparent,#000 14%,#000 90%,transparent);mask:linear-gradient(transparent,#000 14%,#000 90%,transparent)}
+  .rise-copy{left:var(--side);right:var(--side);top:auto;bottom:clamp(20px,4vh,90px);flex-direction:row;align-items:center;justify-content:space-between}
+  .w>*{grid-column:1/-1!important;grid-row:auto!important}
+  .w .w-text{position:static;order:3;margin-top:22px}
+  .w .f1{margin-inline:calc(var(--side)*-1)}
+  .w .f2{width:62%;margin:14px 0 0 auto!important}
+  .flip{width:calc((100vw - 2*var(--side))/.954);top:46%;transform:translate(-50%,-50%)}   /* the widest wings fill .954 of the picture: tip to tip = the page margins */
+  .flip-row{left:var(--side);right:var(--side);width:auto;bottom:auto;top:64%}
+  .beat-text{width:auto;right:var(--side)}
+  .making ol{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:34px}
+  .making li:nth-child(n){margin-top:0}.making li:nth-child(even){margin-top:9vw}
+  .artist>div{display:block}
+  .artist img{height:auto;aspect-ratio:1/1;object-position:36% 50%}
+  .artist .lead{margin-top:1em}blockquote{margin-top:1.8em;padding-top:1.2em;border-top:2px solid var(--text)}
+  .reel>*{grid-column:1/-1!important}
+  .end{height:100vh;height:100svh;min-height:740px;background:linear-gradient(var(--bg),#dabfaa 45%)}
+  .end::after{display:none}
+  .end>video{inset:auto 0 0;height:60%;object-position:67% 50%;-webkit-mask:linear-gradient(transparent,#000 6%);mask:linear-gradient(transparent,#000 6%)}   /* the words stand in the sky, the figure below them */
+  .end-text{top:clamp(90px,12vh,300px);transform:none;width:auto;right:var(--side)}
+}
+@media (max-width:560px){
+  .bar .btn{padding-block:.42em}
+  .rise-copy{flex-direction:column;align-items:flex-start}
+  .end{min-height:800px}.end>video{height:50%}
+  .rise canvas[data-seq]{inset:auto 0 19%;height:max(67%,125vw);object-position:50% 100%}   /* 125vw: nearly the whole 3:4 frame, so the head stays in view */
+}
+@media (max-width:560px) and (max-height:720px){.rise canvas[data-seq]{bottom:16.5%;-webkit-mask:linear-gradient(transparent,#000 14%,#000 80%,transparent 94%);mask:linear-gradient(transparent,#000 14%,#000 80%,transparent 94%)}.title canvas{--drop:24px}.rise-copy{bottom:18px}}   /* short phones: name clear of the menu, head clear of the name */
