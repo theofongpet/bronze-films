@@ -221,8 +221,11 @@ const FILMS={   // n: effects, v: vertical, w: wide
     {file:'9-night-b',loop:'page-night',sec:32,name:['Night','夜'],say:['Wings against the moon, ink in water, veins that catch fire. Cut fast, to the drum.','月亮前的翅膀、水裡的墨、燒起來的血管。跟著鼓點快剪。']}
   ], v:FIVE, w:FIVE };
 const $=id=>document.getElementById(id), root=document.documentElement, v=$('v'), play=$('play'), cinema=$('cinema'), SITE='site/assets/film/';
-const saved=new URLSearchParams(location.search).get('lang')||(()=>{try{return localStorage.getItem('nf-lang')}catch(e){return null}})(), calm=matchMedia('(prefers-reduced-motion:reduce)').matches, small=matchMedia('(max-width:760px)');
-let L=saved?+(saved==='zh'):+/^zh/i.test(navigator.language||''), g='', now=0;   // the visitor's own choice first, then the language of the phone
+/* The language: the visitor's own choice first, then the language of the phone. A ?lang= in the address counts as a choice and then leaves the address, so that it can be passed on. */
+const asked=new URLSearchParams(location.search).get('lang'), keep=l=>{ try{ localStorage.setItem('nf-lang',l); return true; }catch(e){ return false; } };
+if(/^(zh|en)$/.test(asked)&&keep(asked)) try{ history.replaceState(history.state,'',location.pathname+location.hash); }catch(e){}
+const saved=asked||(()=>{try{return localStorage.getItem('nf-lang')}catch(e){return null}})(), calm=matchMedia('(prefers-reduced-motion:reduce)').matches, small=matchMedia('(max-width:760px)');
+let L=saved?+(saved==='zh'):+/^zh/i.test(navigator.language||''), g='', now=0; if(L&&!saved) keep('zh');   // the pages of the website then open in Chinese too
 const t=k=>T[k][L], cover=(g,f)=>g==='v'?'films/vertical/'+f.file+'.jpg':'films/'+(f.wide||f.file)+'.jpg', film=(g,f)=>g==='v'?'films/vertical/'+f.file+'.mp4':'films/web/'+(f.wide||f.file)+'.mp4';
 const make=(tag,cls,html)=>{const n=document.createElement(tag); if(cls) n.className=cls; if(html) n.innerHTML=html; return n;};
 const GO='<span class="go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6.4v11.2a.7.7 0 0 0 1.1.6l8.6-5.6a.7.7 0 0 0 0-1.2l-8.6-5.6a.7.7 0 0 0-1.1.6z"/></svg></span>';
@@ -252,7 +255,7 @@ function speak(){
   document.querySelectorAll('.film').forEach(b=>{ const f=FILMS[b.dataset.k[0]][b.dataset.k[1]-1]; b.querySelector('strong').textContent=f.name[L]; b.querySelector('i').textContent=t('sec').replace('#',f.sec); b.setAttribute('aria-label',t('play').replace('#',f.name[L])); });
   if(!cinema.hidden) words();
 }
-$('lang').onclick=()=>{ L=L?0:1; try{localStorage.setItem('nf-lang',L?'zh':'en')}catch(e){} speak(); };   // the pages of the website read the same choice
+$('lang').onclick=()=>{ L=L?0:1; keep(L?'zh':'en'); speak(); };   // the pages of the website read the same choice
 function words(){ const f=FILMS[g][now], n=FILMS[g][(now+1)%FILMS[g].length]; $('fname').innerHTML='<b>'+(now+1)+'</b>'+f.name[L]; $('fsay').textContent=f.say[L]; $('next').textContent=t('next').replace('#',n.name[L]); play.setAttribute('aria-label',t(play.classList.contains('end')?'again':'play').replace('#',f.name[L])); }
 
 /* The film over the whole window. Back (the phone's own button too) closes it. */
@@ -280,7 +283,7 @@ addEventListener('keydown',e=>{ if(cinema.hidden||e.ctrlKey||e.altKey||e.metaKey
 
 /* Fetch the opening of the films whose covers are on the screen, so that a tap starts them right away; a tap stops the rest of it */
 let warm=new AbortController(); const line=[], had=new Set(); let busy=false;
-async function heat(){ if(busy||(navigator.connection&&(navigator.connection.saveData||/2g|3g/.test(navigator.connection.effectiveType||'')))) return; busy=true; if(warm.signal.aborted) warm=new AbortController(); while(line.length&&cinema.hidden){ const b=line.shift(); if(!b.vis||had.has(b)) continue; had.add(b); const k=b.dataset.k; try{ await (await fetch(film(k[0],FILMS[k[0]][k[1]-1]),{headers:{Range:'bytes=0-399999'},signal:warm.signal})).arrayBuffer(); }catch(e){ had.delete(b); break; } } busy=false; }
+async function heat(){ if(busy||location.protocol==='file:'||(navigator.connection&&(navigator.connection.saveData||/2g|3g/.test(navigator.connection.effectiveType||'')))) return; busy=true; if(warm.signal.aborted) warm=new AbortController(); while(line.length&&cinema.hidden){ const b=line.shift(); if(!b.vis||had.has(b)) continue; had.add(b); const k=b.dataset.k; try{ await (await fetch(film(k[0],FILMS[k[0]][k[1]-1]),{headers:{Range:'bytes=0-399999'},signal:warm.signal})).arrayBuffer(); }catch(e){ had.delete(b); break; } } busy=false; }
 const near=new IntersectionObserver(es=>{ es.forEach(e=>{ e.target.vis=e.isIntersecting; if(e.isIntersecting&&!had.has(e.target)) setTimeout(()=>{ if(e.target.vis){ line.push(e.target); heat(); } },700); }); },{threshold:.6});
 addEventListener('load',()=>document.querySelectorAll('.film').forEach(b=>near.observe(b)));
 
