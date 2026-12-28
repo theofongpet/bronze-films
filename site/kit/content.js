@@ -62,8 +62,8 @@ window.NF_CONTENT = {
     'artist.award': ['Technical Achievement Award, 2013, Pose Space Deformation, with J.P. Lewis and Matt Cordner', 'Technical Achievement Award，2013 年，Pose Space Deformation，與 J.P. Lewis、Matt Cordner 共同獲得'],
     'artist.sign': ['Signed in the metal, 2017', '簽名直接刻在金屬上，2017'],
 
-    'view.title': ['Stand in front of it.', '親自站到<wbr>它面前。'], 'view.text': ['The bronzes are in Palm Desert, California. Viewings are private, by appointment, in person or on a video call.', '作品在美國加州 Palm Desert。私人預約，可以到現場看，也可以用視訊看。'],
-    'view.place': ['Palm Desert, California', '美國加州 Palm Desert'],
+    'view.title': ['Stand in front of it.', '親自站到<wbr>它面前。'], 'view.text': ['The bronzes are in California. Viewings are private, by appointment, in person or on a video call.', '作品在美國加州。私人預約，可以到現場看，也可以用視訊看。'],
+    'view.place': ['California', '美國加州'],
 
     'look.a': ['Look A, Ink', '風格 A 黑墨'], 'look.b': ['Look B, Foundry', '風格 B 熔銅'], 'look.c': ['Look C, Daylight', '風格 C 白天'], 'look.all': ['All looks and films', '全部的風格和影片'],
     'foot.draft': ['Draft, December 2026. Not for publication.', '草稿，2026 年 12 月。請不要轉載。'], 'foot.copy': ['© Nickson Fong', '© Nickson Fong'],
@@ -73,7 +73,7 @@ window.NF_CONTENT = {
     'cloak.walk': ['Walk around it', '繞著它看'], 'cloak.shadow': ['Lit from the side, it throws a second figure on the wall.', '光從側面打過來，牆上會多出另一個人。'],
     'cloak.colour': ['The colour changes with the light', '顏色會<wbr>跟著光變'], 'cloak.colour.text': ['Black from across the room. Up close, under a strong light, the patina turns green and brown.', '隔著房間看是黑的；靠近、打上強光，會透出綠色和棕色。'],
     'cloak.tips': ['It ends in gold.', '末端是金色。'], 'cloak.tips.text': ['Where the cloak splashes up from the ground, each point is polished back to bare bronze.', '斗篷碰到地面濺起來的地方，每一個尖端都拋光到露出青銅的本色。'],
-    'fact.title': ['The bronze', '這件銅雕'], 'fact.material': ['Material', '材質'], 'fact.material.v': ['Cast bronze with chemical patina, polished tips', '鑄造青銅，化學著色，尖端拋光'], 'fact.year': ['Made', '年份'], 'fact.year.v': ['Designed from 2015, cast 2016 to 2017', '2015 年開始設計，2016 到 2017 年鑄造'], 'fact.place': ['Cast in', '鑄造地'], 'fact.place.v': ['Thailand', '泰國'], 'fact.see': ['Where to see it', '在哪裡看'], 'fact.see.v': ['Palm Desert, California, by appointment', '美國加州 Palm Desert，需要預約'],
+    'fact.title': ['The bronze', '這件銅雕'], 'fact.material': ['Material', '材質'], 'fact.material.v': ['Cast bronze with chemical patina, polished tips', '鑄造青銅，化學著色，尖端拋光'], 'fact.year': ['Made', '年份'], 'fact.year.v': ['Designed from 2015, cast 2016 to 2017', '2015 年開始設計，2016 到 2017 年鑄造'], 'fact.place': ['Cast in', '鑄造地'], 'fact.place.v': ['Thailand', '泰國'], 'fact.see': ['Where to see it', '在哪裡看'], 'fact.see.v': ['California, by appointment', '美國加州，需要預約'],
     'fact.more': ['Dimensions, edition and price are given in person.', '尺寸、限量數和價格，當面說明。'],
     'next.title': ['The other works', '其他作品'],
 
@@ -83,7 +83,7 @@ window.NF_CONTENT = {
 
     /* request a viewing */
     'ask.step': ['Step # of 3', '第 # 步，共 3 步'], 'ask.which': ['Which work would you like to see?', '你想看哪一件？'], 'ask.all': ['All of them', '全部都看'],
-    'ask.how': ['How would you like to see it?', '你想怎麼看？'], 'ask.person': ['In person', '到現場看'], 'ask.person.sub': ['Palm Desert, California', '美國加州 Palm Desert'], 'ask.video': ['On a video call', '用視訊看'], 'ask.video.sub': ['A live walk around the bronze', '即時帶你繞著銅雕走一圈'],
+    'ask.how': ['How would you like to see it?', '你想怎麼看？'], 'ask.person': ['In person', '到現場看'], 'ask.person.sub': ['California', '美國加州'], 'ask.video': ['On a video call', '用視訊看'], 'ask.video.sub': ['A live walk around the bronze', '即時帶你繞著銅雕走一圈'],
     'ask.where': ['Where can we reach you?', '怎麼聯絡你？'], 'ask.name': ['Your name', '你的名字'], 'ask.name.bad': ['Please add your name', '請填名字'], 'ask.email': ['Email', '電子郵件'], 'ask.email.bad': ['Please add a working email', '請填可以收信的電子郵件'], 'ask.note': ['Anything we should know (optional)', '想先告訴我們的事（可以不填）'], 'ask.send': ['Send request', '送出'],
     'ask.done': ['Thank you.', '謝謝你。'], 'ask.done.sub': ['We will write to you to set a day and a time.', '我們會寫信和你約時間。'], 'ask.draft': ['Draft site: nothing was sent.', '這是草稿網站，什麼都沒有真的送出。'], 'ask.return': ['Back to the works', '回到作品']
   }
