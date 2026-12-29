@@ -218,7 +218,7 @@ const FIVE=[
 ];
 const FILMS={   // n: effects, a: effects made by Astra, v: vertical, w: wide
   n:[
-    {file:'6-wave',loop:'page-wave',sec:16,name:['Wave','黑墨巨浪'],say:['A wave of black ink rises behind him and closes over his head. He breaks out of it.','一整面黑墨從他背後站起來，蓋過他的頭。他從黑裡掙脫出來。']},
+    {file:'6-wave',snd:2,loop:'page-wave',sec:16,name:['Wave','黑墨巨浪'],say:['A wave of black ink rises behind him and closes over his head. He breaks out of it.','一整面黑墨從他背後站起來，蓋過他的頭。他從黑裡掙脫出來。']},
     {file:'7-wings',loop:'page-wings',sec:18,name:['Wings','液態金翅膀'],say:['His cloak turns to liquid gold and opens like wings. Time stops. Then it all runs back.','斗篷變成液態的金，張開成一對翅膀。時間停住，然後全部倒流回去。']},
     {file:'8-lava',loop:'page-lava',sec:16,name:['Lava','岩漿'],say:['Lava pours over him, cracks as it cools, and sets into black bronze.','岩漿從他頭上倒下來，一邊冷一邊裂開，最後凝固成黑色的銅。']},
     {file:'9-night-b',loop:'page-night',sec:32,name:['Night','夜'],say:['Wings against the moon, ink in water, veins that catch fire. Cut fast, to the drum.','月亮前的翅膀、水裡的墨、燒起來的血管。跟著鼓點快剪。']}
@@ -227,7 +227,7 @@ const FILMS={   // n: effects, a: effects made by Astra, v: vertical, w: wide
     {file:'10-orbit',loop:'films/loop/10-orbit',sec:13,name:['Orbit','逆軌'],say:['A ring of black ink whirls around the flying figure, under a copper sky.','黑墨甩成一個大圈，繞著飛在空中的他轉，背後是銅色的天空。']},
     {file:'11-attraction',loop:'films/loop/11-attraction',sec:13,name:['Attraction','引力'],say:['Black spikes rise as if pulled by a magnet. Only their tips turn to gold and float away.','地上的黑墨像被磁鐵吸住，長出一根根尖刺。只有尖端變成金珠，往上飄走。']},
     {file:'12-tension',loop:'films/loop/12-tension',sec:13,name:['Tension','織痕'],say:['Hundreds of threads of ink pull him from both sides. They snap, and he stands up.','幾百條黑墨絲從左右兩邊扯住他。絲一條條斷掉，他站直了。']},
-    {file:'13-echo',loop:'films/loop/13-echo',sec:33,name:['Echo','聽墨'],say:['Red smoke, a bat and black ink, cut to a soft piano.','紅色的煙、一隻蝙蝠和黑墨，跟著很輕的鋼琴剪。']}
+    {file:'13-echo',loop:'films/loop/13-echo',sec:33,name:['Echo','聽墨'],say:['Red smoke, dark wings and black ink, cut to a soft piano.','紅色的煙、黑色的翅膀和黑墨，跟著很輕的鋼琴剪。']}
   ], v:FIVE, w:FIVE };
 const $=id=>document.getElementById(id), root=document.documentElement, v=$('v'), play=$('play'), cinema=$('cinema'), SITE='site/assets/film/';
 /* The language: the visitor's own choice first, then the language of the phone. A ?lang= in the address counts as a choice and then leaves the address, so that it can be passed on. */
@@ -235,7 +235,7 @@ const asked=new URLSearchParams(location.search).get('lang'), keep=l=>{ try{ loc
 if(/^(zh|en)$/.test(asked)&&keep(asked)) try{ history.replaceState(history.state,'',location.pathname+location.hash); }catch(e){}
 const saved=asked||(()=>{try{return localStorage.getItem('nf-lang')}catch(e){return null}})(), calm=matchMedia('(prefers-reduced-motion:reduce)').matches, small=matchMedia('(max-width:760px)');
 let L=saved?+(saved==='zh'):+/^zh/i.test(navigator.language||''), g='', now=0; if(L&&!saved) keep('zh');   // the pages of the website then open in Chinese too
-const t=k=>T[k][L], cover=(g,f)=>g==='v'?'films/vertical/'+f.file+'.jpg':'films/'+(f.wide||f.file)+'.jpg', film=(g,f)=>g==='v'?'films/vertical/'+f.file+'.mp4':'films/web/'+(f.wide||f.file)+'.mp4';
+const t=k=>T[k][L], cover=(g,f)=>g==='v'?'films/vertical/'+f.file+'.jpg':'films/'+(f.wide||f.file)+'.jpg', film=(g,f)=>(g==='v'?'films/vertical/'+f.file:'films/web/'+(f.wide||f.file))+(f.snd?'-s'+f.snd:'')+'.mp4';   // snd: which version of the sound; a new sound gets a new file name, because the old one stays in caches
 const make=(tag,cls,html)=>{const n=document.createElement(tag); if(cls) n.className=cls; if(html) n.innerHTML=html; return n;};
 const GO='<span class="go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6.4v11.2a.7.7 0 0 0 1.1.6l8.6-5.6a.7.7 0 0 0 0-1.2l-8.6-5.6a.7.7 0 0 0-1.1.6z"/></svg></span>';
 function sturdy(img,src){ let n=0; img.onload=()=>{n=0}; img.onerror=()=>{ if(++n<6) setTimeout(()=>{img.src=src+'?'+n},500*n); }; img.src=src; }   // a dropped connection: ask again
