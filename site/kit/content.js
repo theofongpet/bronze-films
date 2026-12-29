@@ -8,14 +8,14 @@ window.NF_CONTENT = {
   /* loop = the silent film that moves on the page, file = the whole film with sound (opens on a click) */
   films: {
     night: { file: 'film-night.mp4', loop: 'page-night.mp4', poster: 'film-night.webp' },
-    wave: { file: '../../../films/web/6-wave-s2.mp4', loop: 'page-wave.mp4', poster: 'film-wave.webp' },
-    wings: { file: '../../../films/web/7-wings.mp4', loop: 'page-wings.mp4', poster: 'film-wings.webp' },
-    lava: { file: '../../../films/web/8-lava.mp4', loop: 'page-lava.mp4', poster: 'film-lava.webp' },
-    white: { file: '../../../films/web/3-ink.mp4', loop: 'page-white.mp4', poster: 'film-white.webp' },
-    fire: { file: '../../../films/web/4-fire.mp4', loop: 'page-fire.mp4', poster: 'film-fire.webp' },
-    light: { file: '../../../films/web/1-light.mp4', loop: 'page-light.mp4', poster: 'film-light.webp' },
-    rain: { file: '../../../films/web/2-rain-flow.mp4', loop: 'page-rain.mp4', poster: 'film-rain.webp', wide: true },
-    desert: { file: '../../../films/web/5-desert.mp4', loop: 'loop-desert.mp4', loopPoster: 'loop-desert.webp', poster: 'film-desert.webp', wide: true }
+    wave: { file: '../../../films/web/6-wave-s3.mp4', loop: 'page-wave.mp4', poster: 'film-wave.webp' },
+    wings: { file: '../../../films/web/7-wings-s2.mp4', loop: 'page-wings.mp4', poster: 'film-wings.webp' },
+    lava: { file: '../../../films/web/8-lava-s2.mp4', loop: 'page-lava.mp4', poster: 'film-lava.webp' },
+    white: { file: '../../../films/web/3-ink-s2.mp4', loop: 'page-white.mp4', poster: 'film-white.webp' },
+    fire: { file: '../../../films/web/4-fire-s2.mp4', loop: 'page-fire.mp4', poster: 'film-fire.webp' },
+    light: { file: '../../../films/web/1-light-s2.mp4', loop: 'page-light.mp4', poster: 'film-light.webp' },
+    rain: { file: '../../../films/web/2-rain-flow-s2.mp4', loop: 'page-rain.mp4', poster: 'film-rain.webp', wide: true },
+    desert: { file: '../../../films/web/5-desert-s2.mp4', loop: 'loop-desert.mp4', loopPoster: 'loop-desert.webp', poster: 'film-desert.webp', wide: true }
   },
   t: {
     'page.home': ['Nickson Fong, bronze sculptures', 'Nickson Fong 青銅雕塑'],
