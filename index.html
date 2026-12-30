@@ -80,15 +80,21 @@ h2{font:400 var(--h2)/.98 var(--serif);letter-spacing:-.012em}
 #wide .film:nth-child(-n+2){grid-column:span 3}
 .go{position:absolute;left:clamp(9px,.8vw,24px);bottom:clamp(9px,.8vw,24px);width:clamp(36px,2.9vw,84px);aspect-ratio:1;border-radius:50%;background:rgba(12,11,10,.62);box-shadow:0 0 0 1px rgba(255,240,220,.36);display:grid;place-items:center;z-index:2;transition:background .15s}
 .go svg{width:54%;fill:var(--ink)}
-.film:hover .go{background:var(--ink)}
-.film:hover .go svg{fill:#16130f}
+.open{display:block;width:100%;text-align:left}
+.path{display:inline-flex;align-items:center;gap:.5em;min-height:clamp(44px,2.6vw,76px);margin-top:.1em;padding:0 .9em 0 0;font-size:var(--name);font-weight:600;color:var(--ink-2);white-space:nowrap;transition:color .15s}
+.path svg,#copy svg{flex:none;width:1.15em;height:1.15em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.path:hover,.path.ok{color:var(--ink)}
+.path .y,#copy .y,.ok .x{display:none!important}
+.path.ok .y,#copy.ok .y{display:block!important}
+.open:hover .go{background:var(--ink)}
+.open:hover .go svg{fill:#16130f}
 .pic .hov{opacity:0;transition:opacity .25s}
 .pic .hov.on{opacity:1}
 footer{display:flex;justify-content:space-between;gap:8px 24px;flex-wrap:wrap;padding:clamp(18px,1.6vw,50px) var(--side) max(clamp(26px,2.2vw,70px),env(safe-area-inset-bottom));border-top:1px solid var(--line);color:var(--ink-3)}
 
 /* A film, over the whole window */
 .lock{overflow:hidden}
-#cinema{outline:0;position:fixed;inset:0;height:100vh;height:100dvh;z-index:50;background:#000;display:grid;grid-template:"head next close" auto "pic pic pic" minmax(0,1fr)/minmax(0,1fr) auto auto;overscroll-behavior:contain;touch-action:pan-x}
+#cinema{outline:0;position:fixed;inset:0;height:100vh;height:100dvh;z-index:50;background:#000;display:grid;grid-template:"head copy next close" auto "pic pic pic pic" minmax(0,1fr)/minmax(0,1fr) auto auto auto;overscroll-behavior:contain;touch-action:pan-x}
 #head{grid-area:head;display:flex;align-items:baseline;gap:clamp(18px,2vw,60px);min-width:0;padding:clamp(12px,1.05vw,32px) var(--side) clamp(12px,1.05vw,32px) clamp(18px,1.7vw,56px)}
 #fname{font:400 clamp(30px,2.5vw,76px)/1.1 var(--serif);white-space:nowrap}
 #fname b{font-weight:400;color:var(--bronze);margin-right:.42em}
@@ -102,9 +108,10 @@ footer{display:flex;justify-content:space-between;gap:8px 24px;flex-wrap:wrap;pa
 #play svg{width:45%;fill:var(--ink)}
 #play .again,#play.end .first{display:none}
 #play.end .again{display:block}
-#next,#close{align-self:center;height:clamp(46px,3.3vw,96px);border-radius:99px;font-weight:600;white-space:nowrap}
+#next,#close,#copy{align-self:center;height:clamp(46px,3.3vw,96px);border-radius:99px;font-weight:600;white-space:nowrap}
 #next{grid-area:next;padding:0 1.3em;margin-right:clamp(10px,.9vw,28px);box-shadow:inset 0 0 0 1px rgba(255,240,220,.3);transition:background .15s,color .15s}
-#next:hover{background:var(--ink);color:#16130f}
+#next:hover,#copy:hover{background:var(--ink);color:#16130f}
+#copy{grid-area:copy;display:flex;align-items:center;gap:.5em;padding:0 1.3em;margin-right:clamp(10px,.9vw,28px);box-shadow:inset 0 0 0 1px rgba(255,240,220,.3);transition:background .15s,color .15s}
 #close{grid-area:close;aspect-ratio:1;display:grid;place-items:center;margin-right:clamp(12px,1.3vw,42px);background:rgba(12,11,10,.62);box-shadow:inset 0 0 0 1px rgba(255,240,220,.3);transition:background .15s}
 #close svg{width:46%;fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round}
 #close:hover{background:#34302b}
@@ -139,6 +146,7 @@ footer{display:flex;justify-content:space-between;gap:8px 24px;flex-wrap:wrap;pa
   #vertical .film,#wide .film{grid-column:span 3}
   #vertical .film:nth-child(n+3){grid-column:span 2}
   #vertical .cap i{display:none}
+  #vertical .path{padding:0;gap:.4em;font-size:15.5px}
   #wide .film:nth-child(2){grid-column:span 3}
   #wide .film:first-child{grid-column:1/-1}
   footer{display:block;font-size:15.5px}
@@ -146,17 +154,18 @@ footer{display:flex;justify-content:space-between;gap:8px 24px;flex-wrap:wrap;pa
 }
 /* Phone held upright, wide film: picture, then its words under it */
 @media (max-width:760px) and (orientation:portrait){
-  #cinema{grid-template:". close" minmax(74px,.5fr) "pic pic" auto "head head" auto "next next" auto ". ." 1fr/minmax(0,1fr) auto}
+  #cinema{grid-template:". close" minmax(74px,.5fr) "pic pic" auto "head head" auto "next copy" auto ". ." 1fr/minmax(0,1fr) auto}
   #shot{aspect-ratio:16/9;width:100%}
   #close{align-self:start;margin:max(12px,env(safe-area-inset-top)) 12px 0 0}
   #head{display:block;padding:20px var(--side) 0}
   #fname{font-size:42px}
   #fsay{margin-top:8px;font-size:17.5px}
   #next{justify-self:start;margin:22px 0 0 var(--side)}
+  #copy{margin:22px var(--side) 0 0}
   .tall #shot{grid-area:auto;position:absolute;inset:0;aspect-ratio:auto}
   .tall #head{display:none}
   .tall #close{grid-area:auto;position:absolute;top:max(10px,env(safe-area-inset-top));right:10px;margin:0;z-index:2}
-  .tall #next{display:none}
+  .tall #next,.tall #copy{display:none}
 }
 /* Phone on its side: nothing but the film */
 @media (max-height:520px) and (orientation:landscape){
@@ -190,6 +199,7 @@ footer{display:flex;justify-content:space-between;gap:8px 24px;flex-wrap:wrap;pa
 
 <div id="cinema" role="dialog" aria-modal="true" aria-labelledby="fname" tabindex="-1" hidden>
   <div id="head"><p id="fname"></p><p id="fsay"></p></div>
+  <button id="copy" type="button"><svg class="x" viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="11.5" height="11.5" rx="2.2"/><path d="M15.5 5.6V5a1.9 1.9 0 0 0-1.9-1.9H5A1.9 1.9 0 0 0 3.1 5v8.6A1.9 1.9 0 0 0 5 15.5h.6"/></svg><svg class="y" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.8l5 5L19.7 6.8"/></svg><span></span></button>
   <button id="next" type="button"></button>
   <button id="close" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   <div id="shot"><video id="v" controls playsinline preload="metadata"></video><button id="play" type="button"><span><svg class="first" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.6 4.2v15.6a.8.8 0 0 0 1.2.7l12.4-7.8a.8.8 0 0 0 0-1.4L8.8 3.5a.8.8 0 0 0-1.2.7z"/></svg><svg class="again" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5V1.8L6.9 6.4 12 11V7.6a5.7 5.7 0 1 1-5.7 5.7H3.7A8.3 8.3 0 1 0 12 5z"/></svg></span></button></div>
@@ -199,6 +209,7 @@ footer{display:flex;justify-content:space-between;gap:8px 24px;flex-wrap:wrap;pa
 /* Every word, English first, Chinese second */
 const T={
   sum:['Bronze sculptures','青銅雕塑'],
+  copy:['Copy path','複製路徑'], copied:['Copied','已複製'],
   nav:['Groups','分類'], title:['Nickson Fong: website and films','Nickson Fong：網站和影片'],
   website:['Website','網站'], 'website.p':['One site in three looks. Open one and scroll.','同一個網站，三種風格。點進去往下捲。'],
   ink:['Living Ink','活的墨'], 'ink.s':['Ink','活的墨'], 'website.s':['Site','網站'], 'vertical.s':['Tall','直式'], 'ink.p':['New effects films, more to come. Every frame is computed from the sculptor\'s own 3D files. With sound.','新的特效片，陸續放上來。每一格畫面都是用雕塑家自己的 3D 原始檔算出來的。有聲音。'],
@@ -246,13 +257,17 @@ const saved=asked||(()=>{try{return localStorage.getItem('nf-lang')}catch(e){ret
 let L=saved?+(saved==='zh'):+/^zh/i.test(navigator.language||''), g='', now=0; if(L&&!saved) keep('zh');   // the pages of the website then open in Chinese too
 const t=k=>T[k][L], cover=(g,f)=>g==='v'?'films/vertical/'+f.file+'.jpg':'films/'+(f.wide||f.file)+'.jpg', film=(g,f)=>(g==='v'?'films/vertical/'+f.file:'films/web/'+(f.wide||f.file))+(f.snd?'-s'+f.snd:'')+(f.big&&innerWidth>=1400&&innerWidth*devicePixelRatio>2000?'-1440':'')+'.mp4';   // big: there is a sharper file for big screens
 //   // snd: which version of the sound; a new sound gets a new file name, because the old one stays in caches
+/* Where the original of a film lies on the shared drive: folder + English name (+ -vertical) */
+const DRIVE='\\\\192.168.100.69\\ir_bkk1\\sculptures\\', place=(k,f)=>DRIVE+f.name[0].replace(/ /g,'-')+(k==='v'?'-vertical':'')+'.mp4', COPY=$('copy').innerHTML;
+function said(b,on){ b.classList.toggle('ok',on); b.querySelector('span').textContent=t(on?'copied':'copy'); }
+async function copy(b,p){ let ok=false; try{ await navigator.clipboard.writeText(p); ok=true; }catch(e){ const a=document.createElement('textarea'); a.value=p; a.style.cssText='position:fixed;opacity:0'; b.after(a); a.select(); try{ ok=document.execCommand('copy'); }catch(x){} a.remove(); b.focus({preventScroll:true}); } if(!ok){ prompt(t('copy'),p); return; } said(b,true); clearTimeout(b.w); b.w=setTimeout(()=>said(b,false),1800); }
 const make=(tag,cls,html)=>{const n=document.createElement(tag); if(cls) n.className=cls; if(html) n.innerHTML=html; return n;};
 const GO='<span class="go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6.4v11.2a.7.7 0 0 0 1.1.6l8.6-5.6a.7.7 0 0 0 0-1.2l-8.6-5.6a.7.7 0 0 0-1.1.6z"/></svg></span>';
 function sturdy(img,src){ let n=0; img.onload=()=>{n=0}; img.onerror=()=>{ if(++n<6) setTimeout(()=>{img.src=src+'?'+n},500*n); }; img.src=src; }   // a dropped connection: ask again
 
 LOOKS.forEach(o=>{ const a=make('a','look','<span class="pic"><video muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video></span><span class="cap">'+(o.key?'<b>'+o.key+'</b>':'')+'<strong></strong></span><span class="say"></span>'); a.href='site/'+o.href+'.html'; a.querySelector('video').muted=true; o.el=a; $('looks').append(a); });
 Object.keys(FILMS).forEach(k=>{ const wall=document.querySelector('[data-g='+k+']'); FILMS[k].forEach((f,i)=>{
-  const b=make('button','film','<span class="pic"><img alt="" loading="lazy" decoding="async">'+GO+'</span><span class="cap"><b>'+(i+1)+'</b><strong></strong><i></i></span>'); b.type='button'; b.dataset.k=k+(i+1); sturdy(b.querySelector('img'),cover(k,f)); b.onclick=()=>open(k,i,true); wall.append(b);
+  const b=make('div','film'), o=make('button','open','<span class="pic"><img alt="" loading="lazy" decoding="async">'+GO+'</span><span class="cap"><b>'+(i+1)+'</b><strong></strong><i></i></span>'); const c=make('button','path',COPY); o.type=c.type='button'; c.title=place(k,f); c.onclick=()=>copy(c,place(k,f)); b.append(o,c); b.dataset.k=k+(i+1); sturdy(b.querySelector('img'),cover(k,f)); o.onclick=()=>open(k,i,true); wall.append(b);
   if(k!=='v'&&f.loop){ let wait, h; const pic=b.querySelector('.pic'), off=()=>{ clearTimeout(wait); if(h){ const o=h; h=null; o.classList.remove('on'); setTimeout(()=>{ o.removeAttribute('src'); o.load(); o.remove(); },260); } };   // a mouse over a cover: the film moves, silent
     b.addEventListener('pointerenter',e=>{ if(e.pointerType!=='mouse'||calm) return; wait=setTimeout(()=>{ const m=h=make('video','hov'); m.muted=m.loop=m.playsInline=true; m.onplaying=()=>m.classList.add('on'); m.src=(f.loop.includes('/')?'':SITE)+f.loop+'.mp4'; pic.insertBefore(m,pic.querySelector('.go')); m.play().catch(()=>{}); },140); }); b.addEventListener('pointerleave',off); b.addEventListener('click',off); }
 }); });
@@ -271,11 +286,11 @@ function speak(){
   root.lang=L?'zh-Hant':'en'; root.classList.toggle('zh',!!L); document.title=t('title'); $('lang').textContent=L?'EN':'中文'; $('lang').lang=L?'en':'zh-Hant'; $('lang').setAttribute('aria-label',L?'English':'中文'); $('close').setAttribute('aria-label',t('close')); $('cats').setAttribute('aria-label',t('nav'));
   document.querySelectorAll('[data-t]').forEach(n=>{ n.textContent=t(small.matches&&n.dataset.s||n.dataset.t); });   // data-s: a shorter word for the menu of a phone
   LOOKS.forEach(o=>{ o.el.querySelector('strong').textContent=o.name[L]; o.el.querySelector('.say').textContent=o.say[L]; });
-  document.querySelectorAll('.film').forEach(b=>{ const f=FILMS[b.dataset.k[0]][b.dataset.k[1]-1]; b.querySelector('strong').textContent=f.name[L]; b.querySelector('i').textContent=(b.dataset.k[0]==='a'?t('by')+(L?'，':', '):'')+t('sec').replace('#',f.sec); b.setAttribute('aria-label',t('play').replace('#',f.name[L])); });
+  document.querySelectorAll('.film').forEach(b=>{ const f=FILMS[b.dataset.k[0]][b.dataset.k[1]-1]; b.querySelector('strong').textContent=f.name[L]; b.querySelector('i').textContent=(b.dataset.k[0]==='a'?t('by')+(L?'，':', '):'')+t('sec').replace('#',f.sec); b.querySelector('.open').setAttribute('aria-label',t('play').replace('#',f.name[L])); const c=b.querySelector('.path'); said(c,c.classList.contains('ok')); c.setAttribute('aria-label',t('copy')+(L?'：':': ')+f.name[L]); });
   if(!cinema.hidden) words();
 }
 $('lang').onclick=()=>{ L=L?0:1; keep(L?'zh':'en'); speak(); };   // the pages of the website read the same choice
-function words(){ const f=FILMS[g][now], n=FILMS[g][(now+1)%FILMS[g].length]; $('fname').innerHTML='<b>'+(now+1)+'</b> '+f.name[L]+(g==='a'?' <small>'+t('by')+'</small>':''); $('fsay').textContent=f.say[L]; $('next').textContent=t('next').replace('#',n.name[L]); play.setAttribute('aria-label',t(play.classList.contains('end')?'again':'play').replace('#',f.name[L])); }
+function words(){ const f=FILMS[g][now], n=FILMS[g][(now+1)%FILMS[g].length]; $('fname').innerHTML='<b>'+(now+1)+'</b> '+f.name[L]+(g==='a'?' <small>'+t('by')+'</small>':''); $('fsay').textContent=f.say[L]; said($('copy'),false); $('copy').title=place(g,f); $('next').textContent=t('next').replace('#',n.name[L]); play.setAttribute('aria-label',t(play.classList.contains('end')?'again':'play').replace('#',f.name[L])); }
 
 /* The film over the whole window. Back (the phone's own button too) closes it. */
 let from=null;
@@ -291,7 +306,7 @@ function ready(end){ play.classList.toggle('end',end); cinema.classList.toggle('
 function start(){ warm.abort(); if(v.currentTime) v.currentTime=0; const p=v.play(); play.hidden=true; cinema.classList.remove('done'); if(p) p.catch(e=>{ if(v.paused&&!v.ended){ play.hidden=false; if(e.name==='NotAllowedError') v.load(); } }); }
 function shut(){ if(cinema.hidden) return; v.pause(); v.removeAttribute('src'); v.load(); cinema.hidden=true; behind(false); if(from&&from.focus) from.focus({preventScroll:true,focusVisible:false}); }
 const step=d=>open(g,(now+d+FILMS[g].length)%FILMS[g].length,true);
-$('close').onclick=()=>history.back(); $('next').onclick=()=>step(1); play.onclick=start;
+$('close').onclick=()=>history.back(); $('next').onclick=()=>step(1); $('copy').onclick=()=>copy($('copy'),place(g,FILMS[g][now])); play.onclick=start;
 addEventListener('popstate',e=>{ const s=e.state&&e.state.film; if(!s) shut(); else if(cinema.hidden){ cinema.hidden=false; const [k,i]=s; g=k; now=i-1; v.poster=cover(k,FILMS[k][now]); v.src=film(k,FILMS[k][now]); cinema.classList.toggle('tall',k==='v'); ready(false); words(); behind(true); } });
 v.onplay=()=>{ play.hidden=true; cinema.classList.remove('done'); };
 v.onended=()=>ready(true);
