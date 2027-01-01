@@ -8,7 +8,7 @@
 <title>Nickson Fong: website and films</title>
 <meta property="og:type" content="website">
 <meta property="og:title" content="Nickson Fong, sculpture in bronze">
-<meta property="og:description" content="One website in three looks, and twenty short films with sound.">
+<meta property="og:description" content="One website in three looks, and twenty-three short films with sound.">
 <meta property="og:url" content="https://theofongpet.github.io/bronze-films/">
 <meta property="og:image" content="https://theofongpet.github.io/bronze-films/films/7-wings.jpg">
 <meta property="og:image:width" content="1280"><meta property="og:image:height" content="720">
@@ -195,7 +195,7 @@ footer{display:flex;justify-content:space-between;gap:8px 24px;flex-wrap:wrap;pa
   <button id="lang" type="button"></button>
 </header>
 <main>
-  <section id="ink"><div class="rail"><div><h2 data-t="ink" data-priority="1"></h2><p data-t="ink.p"></p></div></div><div class="wall" data-g="k" data-n="2"></div></section>
+  <section id="ink"><div class="rail"><div><h2 data-t="ink" data-priority="1"></h2><p data-t="ink.p"></p></div></div><div class="wall" data-g="k" data-n="5"></div></section>
   <section id="website"><div class="rail"><div><h2 data-t="website"></h2><p data-t="website.p"></p></div></div><div class="wall" id="looks"></div></section>
   <section id="effects"><div class="rail"><div><h2 data-t="effects"></h2><p data-t="effects.p"></p></div></div><div class="wall" data-g="n"></div></section>
   <section id="astra"><div class="rail"><div><h2 data-t="astra"></h2><p data-t="astra.p"></p></div></div><div class="wall" data-g="a"></div></section>
@@ -233,28 +233,31 @@ const LOOKS=[
   {href:'cloak',film:'look-d',name:['The Cloak','斗篷'],say:['The page of one sculpture, in look A.','一件作品自己的介紹頁，用 A 的風格。']}
 ];
 const FIVE=[
-  {file:'1-light',size:'3840×2160',snd:2,loop:'page-light',sec:17,name:['Light','光'],say:['A dark studio. One light at a time, until the whole figure appears.','全黑的攝影棚，一次亮一道光，直到整尊都看得見。']},
-  {file:'2-rain',size:'3840×1608',wide:'2-rain-flow',snd:2,loop:'page-rain',sec:19,name:['Rain','雨'],say:['The rain stops in mid-air while the bronze flows upward and sheds drops of gold. Then the rain falls, and it sets.','雨停在半空中，銅往上流，金珠從尖端脫落。雨落下來，它才凝固。']},
-  {file:'3-ink',snd:2,loop:'page-white',sec:16,name:['Ink','墨'],say:['One drop of ink on white. A figure rises, dries to gold, and settles into patina.','白底上的一滴墨。一個人站起來，乾成金色，再慢慢變成銅鏽的顏色。']},
-  {file:'4-fire',snd:2,loop:'page-fire',sec:18,name:['Fire','火'],say:['Molten bronze climbs from the feet to the face, then cools to black.','熔化的銅從腳爬到臉，再冷成黑色。']},
-  {file:'5-desert',size:'1920×804',snd:2,loop:'loop-desert',sec:17,name:['Desert','沙漠'],say:['The same figure, twenty stories tall, with the sun behind it.','同一個人，二十層樓高，太陽在他背後。']}
+  {file:'1-light',size:'3840×2160',snd:3,loop:'page-light',sec:17,name:['Light','光'],say:['A dark studio. One light at a time, until the whole figure appears.','全黑的攝影棚，一次亮一道光，直到整尊都看得見。']},
+  {file:'2-rain',size:'3840×1608',wide:'2-rain-flow',snd:3,loop:'page-rain',sec:19,name:['Rain','雨'],say:['The rain stops in mid-air while the bronze flows upward and sheds drops of gold. Then the rain falls, and it sets.','雨停在半空中，銅往上流，金珠從尖端脫落。雨落下來，它才凝固。']},
+  {file:'3-ink',snd:3,loop:'films/loop/3-ink',sec:16,name:['Ink','墨'],say:['One drop of ink on white. A figure rises, dries to gold, and settles into patina.','白底上的一滴墨。一個人站起來，乾成金色，再慢慢變成銅鏽的顏色。']},
+  {file:'4-fire',snd:3,loop:'page-fire',sec:18,name:['Fire','火'],say:['Molten bronze climbs from the feet to the face, then cools to black.','熔化的銅從腳爬到臉，再冷成黑色。']},
+  {file:'5-desert',size:'1920×804',snd:3,loop:'loop-desert',sec:17,name:['Desert','沙漠'],say:['The same figure, twenty stories tall, with the sun behind it.','同一個人，二十層樓高，太陽在他背後。']}
 ];
 const FILMS={   // k: the nine ink films (three per sculpture), n: effects, a: effects made by Astra, v: vertical, w: wide
   k:[
-    {file:'17-current',size:'3840×2160',snd:1,big:1,loop:'films/loop/17-current',sec:16,name:['Against the Current','逆流'],say:['Time stops, and the wave has a hole in it of exactly his shape.','時間停住，黑浪上破了一個洞，正好就是他的輪廓。']},
-    {file:'19-under-the-wave',size:'3840×2160',snd:1,big:1,loop:'films/loop/19-under-the-wave',sec:16,name:['Under the Wave','浪的裡面'],say:['We race through the barrel of a wave, and the wave is his cape.','鏡頭在浪的裡面一路往前衝，這道浪就是他的披風。']}
+    {file:'17-current',size:'3840×2160',snd:2,big:1,loop:'films/loop/17-current',sec:16,name:['Against the Current','逆流'],say:['Time stops, and the wave has a hole in it of exactly his shape.','時間停住，黑浪上破了一個洞，正好就是他的輪廓。']},
+    {file:'18-skin',snd:1,big:1,loop:'films/loop/18-skin',sec:15,name:['Skin','破膜'],say:['A black landscape breathes in. It is a face, trying to get out.','黑色的山丘吸了一口氣。那是一張臉，正要出來。']},
+    {file:'19-under-the-wave',size:'3840×2160',snd:2,big:1,loop:'films/loop/19-under-the-wave',sec:16,name:['Under the Wave','浪的裡面'],say:['We race through the barrel of a wave, and the wave is his cape.','鏡頭在浪的裡面一路往前衝，這道浪就是他的披風。']},
+    {file:'21-carousel',snd:1,big:1,loop:'films/loop/21-carousel',sec:17,name:['Carousel','轉盤'],say:['Fourteen bronzes are pulled past a white screen like the frames of a film, until one of them is alive.','十四座銅雕像電影底片一樣，一格一格被拉過白色銀幕，直到其中一座活了過來。']},
+    {file:'22-skimming',snd:1,big:1,loop:'films/loop/22-skimming',sec:16,name:['Skimming','貼海飛行'],say:['He flies a hand above a sea of ink, pulls up, and the sea comes with him.','他貼著墨海飛，一拉高，整片海跟著他上去。']}
   ],
   n:[
-    {file:'6-wave',snd:3,loop:'page-wave',sec:16,name:['Wave','黑墨巨浪'],say:['A wave of black ink rises behind him and closes over his head. He breaks out of it.','一整面黑墨從他背後站起來，蓋過他的頭。他從黑裡掙脫出來。']},
-    {file:'7-wings',snd:2,loop:'page-wings',sec:18,name:['Wings','液態金翅膀'],say:['His cloak turns to liquid gold and opens like wings. Time stops. Then it all runs back.','斗篷變成液態的金，張開成一對翅膀。時間停住，然後全部倒流回去。']},
-    {file:'8-lava',snd:2,loop:'page-lava',sec:16,name:['Lava','岩漿'],say:['Lava pours over him, cracks as it cools, and sets into black bronze.','岩漿從他頭上倒下來，一邊冷一邊裂開，最後凝固成黑色的銅。']},
-    {file:'9-night-b',snd:2,loop:'page-night',sec:32,name:['Night','夜'],say:['Wings against the moon, ink in water, veins that catch fire. Cut fast, to the drum.','月亮前的翅膀、水裡的墨、燒起來的血管。跟著鼓點快剪。']}
+    {file:'6-wave',snd:4,loop:'page-wave',sec:16,name:['Wave','黑墨巨浪'],say:['A wave of black ink rises behind him and closes over his head. He breaks out of it.','一整面黑墨從他背後站起來，蓋過他的頭。他從黑裡掙脫出來。']},
+    {file:'7-wings',snd:3,loop:'page-wings',sec:18,name:['Wings','液態金翅膀'],say:['His cloak turns to liquid gold and opens like wings. Time stops. Then it all runs back.','斗篷變成液態的金，張開成一對翅膀。時間停住，然後全部倒流回去。']},
+    {file:'8-lava',snd:3,loop:'page-lava',sec:16,name:['Lava','岩漿'],say:['Lava pours over him, cracks as it cools, and sets into black bronze.','岩漿從他頭上倒下來，一邊冷一邊裂開，最後凝固成黑色的銅。']},
+    {file:'9-night-b',snd:3,loop:'page-night',sec:32,name:['Night','夜'],say:['Wings against the moon, ink in water, veins that catch fire. Cut fast, to the drum.','月亮前的翅膀、水裡的墨、燒起來的血管。跟著鼓點快剪。']}
   ],
   a:[
-    {file:'10-orbit',loop:'films/loop/10-orbit',sec:13,name:['Orbit','逆軌'],say:['A ring of black ink whirls around the flying figure, under a copper sky.','黑墨甩成一個大圈，繞著飛在空中的他轉，背後是銅色的天空。']},
-    {file:'11-attraction',loop:'films/loop/11-attraction',sec:13,name:['Attraction','引力'],say:['Black spikes rise as if pulled by a magnet. Only their tips turn to gold and float away.','地上的黑墨像被磁鐵吸住，長出一根根尖刺。只有尖端變成金珠，往上飄走。']},
-    {file:'12-tension',loop:'films/loop/12-tension',sec:13,name:['Tension','織痕'],say:['Hundreds of threads of ink pull him from both sides. They snap, and he stands up.','幾百條黑墨絲從左右兩邊扯住他。絲一條條斷掉，他站直了。']},
-    {file:'13-echo',loop:'films/loop/13-echo',sec:33,name:['Echo','聽墨'],say:['Red smoke, dark wings and black ink, cut to a soft piano.','紅色的煙、黑色的翅膀和黑墨，跟著很輕的鋼琴剪。']}
+    {file:'10-orbit',snd:2,loop:'films/loop/10-orbit',sec:13,name:['Orbit','逆軌'],say:['A ring of black ink whirls around the flying figure, under a copper sky.','黑墨甩成一個大圈，繞著飛在空中的他轉，背後是銅色的天空。']},
+    {file:'11-attraction',snd:2,loop:'films/loop/11-attraction',sec:13,name:['Attraction','引力'],say:['Black spikes rise as if pulled by a magnet. Only their tips turn to gold and float away.','地上的黑墨像被磁鐵吸住，長出一根根尖刺。只有尖端變成金珠，往上飄走。']},
+    {file:'12-tension',snd:2,loop:'films/loop/12-tension',sec:13,name:['Tension','織痕'],say:['Hundreds of threads of ink pull him from both sides. They snap, and he stands up.','幾百條黑墨絲從左右兩邊扯住他。絲一條條斷掉，他站直了。']},
+    {file:'13-echo',snd:2,loop:'films/loop/13-echo',sec:33,name:['Echo','聽墨'],say:['Red smoke, dark wings and black ink, cut to a soft piano.','紅色的煙、黑色的翅膀和黑墨，跟著很輕的鋼琴剪。']}
   ], v:FIVE, w:FIVE };
 const $=id=>document.getElementById(id), root=document.documentElement, v=$('v'), play=$('play'), cinema=$('cinema'), SITE='site/assets/film/';
 /* The language: the visitor's own choice first, then the language of the phone. A ?lang= in the address counts as a choice and then leaves the address, so that it can be passed on. */
